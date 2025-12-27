@@ -6,6 +6,9 @@
         "core": {
           "dependencies": [
             {
+              "arrays": ">=7.3.0 <8.0.0"
+            },
+            {
               "effect": ">=4.0.0 <5.0.0"
             },
             {
@@ -16,6 +19,9 @@
             },
             {
               "node-child-process": ">=11.1.0 <12.0.0"
+            },
+            {
+              "node-process": ">=11.2.0 <12.0.0"
             },
             {
               "prelude": ">=6.0.2 <7.0.0"
@@ -57,6 +63,7 @@
             "node-fs",
             "node-os",
             "node-path",
+            "node-process",
             "node-streams",
             "nonempty",
             "now",
