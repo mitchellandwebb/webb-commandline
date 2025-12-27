@@ -1,0 +1,4 @@
+
+
+This enables running node and shell commands from purescript, in the most common patterns.
+
