@@ -3,17 +3,16 @@ module CommandLine where
 import Prelude
 
 import Data.Array as Array
-import Data.Maybe (Maybe(..))
 import Effect.Class (class MonadEffect, liftEffect)
+import Effect.Uncurried (EffectFn2, runEffectFn2)
 import Node.Buffer (Buffer)
-import Node.ChildProcess (ExecSyncOptions)
-import Node.ChildProcess as CP
-import Node.ChildProcess.Types (inherit, pipe)
 import Node.Process as Process
 
 {- Tools to run typical commands from within a Purescript program running on Node.
 
 -}
+
+foreign import anyCommand :: EffectFn2 String ShellOptions Buffer
 
 newtype CommandLine = C Unit
 
@@ -40,11 +39,8 @@ shell self string = do
 shell' :: forall m. MonadEffect m => 
   CommandLine -> ShellOptions -> String -> m Buffer
 shell' _self options command = do 
-  let 
-    inheritAll = [inherit, inherit, inherit ]
-    stdio = if options.forwardOutput then Just inheritAll else Nothing
-    execOptions = (_ { appendStdio = stdio }) :: ExecSyncOptions -> ExecSyncOptions
-  CP.execSync' command execOptions # liftEffect
+  buffer <- liftEffect do runEffectFn2 anyCommand command options
+  pure $ buffer
   
 spagoBuild :: forall m. MonadEffect m =>
   CommandLine -> m Unit
