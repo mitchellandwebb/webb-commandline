@@ -8,7 +8,7 @@ import Effect.Class (class MonadEffect, liftEffect)
 import Node.Buffer (Buffer)
 import Node.ChildProcess (ExecSyncOptions)
 import Node.ChildProcess as CP
-import Node.ChildProcess.Types (inherit)
+import Node.ChildProcess.Types (inherit, pipe)
 import Node.Process as Process
 
 {- Tools to run typical commands from within a Purescript program running on Node.
